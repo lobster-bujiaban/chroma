@@ -19,9 +19,10 @@ services:
       # Read more about deployments: https://docs.trychroma.com/deployment
       - chroma-data:/data
     environment:
-      - CHROMA_OPEN_TELEMETRY__ENDPOINT=${CHROMA_OPEN_TELEMETRY__ENDPOINT}
-      - CHROMA_OPEN_TELEMETRY__SERVICE_NAME=${CHROMA_OPEN_TELEMETRY__SERVICE_NAME}
-      - OTEL_EXPORTER_OTLP_HEADERS=${OTEL_EXPORTER_OTLP_HEADERS}
+      # Enable stdout logs for local docker-compose. To use OpenTelemetry,
+      # set CHROMA_OPEN_TELEMETRY__ENDPOINT to a valid OTLP URL (e.g.
+      # http://otel-collector:4317) in your shell or .env file.
+      - CHROMA_STDOUT_TRACING=true
     restart: unless-stopped # possible values are: "no", always", "on-failure", "unless-stopped"
     ports:
       - "8000:8000"

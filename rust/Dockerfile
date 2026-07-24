@@ -19,6 +19,10 @@ ENV CC_x86_64_unknown_linux_gnu=${ADDRESS_SANITIZER:+gcc}
 ENV CXX_x86_64_unknown_linux_gnu=${ADDRESS_SANITIZER:+g++}
 ENV AR_x86_64_unknown_linux_gnu=${ADDRESS_SANITIZER:+ar}
 ENV CARGO_INCREMENTAL=0
+# Limit parallel rustc/link jobs to avoid OOM in Docker Desktop on macOS.
+# Override with --build-arg CARGO_BUILD_JOBS=N if you have more memory.
+ARG CARGO_BUILD_JOBS=1
+ENV CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS}
 
 WORKDIR /chroma
 
